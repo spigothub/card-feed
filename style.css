@@ -2,3 +2,12 @@
 
 /* Phase 1 revision: keep the header outside the scrolling layer. */
 header{flex:0 0 auto;position:relative;z-index:2;isolation:isolate;overflow:visible;background:#fff;min-height:52px}header h1,#count{line-height:1.4;opacity:1;filter:none;-webkit-text-fill-color:currentColor}nav{flex:0 0 auto;gap:2px;padding-left:4px;padding-right:4px}nav button{min-width:0;padding:8px 3px;font-size:12px}#drafts{white-space:nowrap}#draftCount{display:inline-block;background:#e7e7e5;border-radius:10px;padding:1px 5px;font-size:11px}#drafts[aria-current=true] #draftCount{background:white}#description{font-weight:400}#title{font-weight:650}.cardRow{background:white;border-bottom:1px solid #ddd;display:flex;align-items:center}.cardRow .card{flex:1;min-width:0;border:0}.cardRow .quickRestore{margin:8px 12px 8px 0;flex:none;font-size:13px}.draftCard .meta{margin-top:6px}.cycle,.finite{overflow-anchor:none}
+
+/* Standalone iOS: reserve a separate opaque status-bar zone before the header. */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    body { padding-top: max(env(safe-area-inset-top, 0px), 56px); background: #fff; }
+    header { padding: 12px 20px; flex-shrink: 0; isolation: auto; z-index: auto; position: static; }
+    main { background: #f5f5f4; }
+  }
+}
